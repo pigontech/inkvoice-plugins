@@ -49,7 +49,7 @@ export const pluginEntrySchema = z
     category: z.enum(CATEGORIES),
     status: z.enum(STATUSES),
     availability: z.enum(AVAILABILITIES),
-    requires_plan: z.string().min(1).nullable().default(null),
+    requires_feature: z.string().min(1).nullable().default(null),
     icon: z.string().min(1),
     docs: z.string().url(),
     source: z.string().url().optional(),

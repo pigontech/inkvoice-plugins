@@ -11,7 +11,7 @@ describe("loadEntries", () => {
   test("applies schema defaults", () => {
     const res = loadEntries("tests/fixtures/good");
     const alpha = res.entries.find((e) => e.id === "alpha")!;
-    expect(alpha.requires_plan).toBeNull();
+    expect(alpha.requires_feature).toBeNull();
     expect(alpha.screenshots).toEqual([]);
   });
 

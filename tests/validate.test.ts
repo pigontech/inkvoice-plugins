@@ -14,7 +14,7 @@ function entry(over: Partial<PluginEntry> = {}): PluginEntry {
     category: "productivity",
     status: "available",
     availability: "both",
-    requires_plan: null,
+    requires_feature: null,
     icon: "Clock",
     docs: "https://example.com/docs",
     screenshots: [],

@@ -12,7 +12,7 @@ description: |
 category: compliance
 status: available
 availability: cloud
-requires_plan: peppol
+requires_feature: peppol
 icon: Network
 docs: https://github.com/pigontech/inkvoice/blob/main/docs/features/peppol-transport.md
 versions:

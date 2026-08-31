@@ -32,7 +32,7 @@ app; this is metadata only.
 | `category` | One of `billing`, `compliance`, `productivity`, `integrations`, `reporting`. |
 | `status` | `available` needs at least one version. `planned` must have no `versions` and no `source`. |
 | `availability` | `oss` ships in the self-hosted app, `cloud` only in Inkvoice Cloud, `both` in both. |
-| `requires_plan` | The Cloud plan feature that gates it, or `null`. Must match the plugin's `feature` in code. |
+| `requires_feature` | The plan feature that gates this plugin in Inkvoice Cloud, or `null`. Must match the plugin's `feature` value in code. |
 | `icon` | A `lucide-react` export name available in **both** consumer versions. `bun run validate` checks this. |
 | `versions` | Newest first. `version` and `min_app` are strict `MAJOR.MINOR.PATCH`. |
 

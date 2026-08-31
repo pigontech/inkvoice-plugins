@@ -12,6 +12,6 @@ description: |
 category: billing
 status: planned
 availability: both
-requires_plan: null
+requires_feature: null
 icon: Receipt
 docs: https://github.com/pigontech/inkvoice/blob/main/docs/features/index.md

@@ -46,7 +46,7 @@
             "both"
           ]
         },
-        "requires_plan": {
+        "requires_feature": {
           "anyOf": [
             {
               "type": "string",

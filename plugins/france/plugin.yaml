@@ -11,7 +11,7 @@ description: |
 category: compliance
 status: available
 availability: cloud
-requires_plan: france
+requires_feature: france
 icon: FileCheck
 docs: https://github.com/pigontech/inkvoice/blob/main/docs/features/france-e-invoicing.md
 versions:

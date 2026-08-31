@@ -53,7 +53,7 @@
                   "both"
                 ]
               },
-              "requires_plan": {
+              "requires_feature": {
                 "type": [
                   "string",
                   "null"
@@ -147,7 +147,7 @@
               "category",
               "status",
               "availability",
-              "requires_plan",
+              "requires_feature",
               "icon",
               "docs",
               "source",

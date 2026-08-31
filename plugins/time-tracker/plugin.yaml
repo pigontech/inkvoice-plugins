@@ -12,7 +12,7 @@ description: |
 category: productivity
 status: available
 availability: both
-requires_plan: null
+requires_feature: null
 icon: Clock
 docs: https://github.com/pigontech/inkvoice/blob/main/docs/features/plugins.md
 source: https://github.com/pigontech/inkvoice/tree/main/packages/backend/src/plugins/time-tracker

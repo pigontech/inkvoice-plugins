@@ -9,7 +9,7 @@ const valid = {
   category: "productivity",
   status: "available",
   availability: "both",
-  requires_plan: null,
+  requires_feature: null,
   icon: "Clock",
   docs: "https://github.com/pigontech/inkvoice/blob/main/docs/features/plugins.md",
   source: "https://github.com/pigontech/inkvoice/tree/main/packages/backend/src/plugins/time-tracker",
@@ -22,10 +22,10 @@ describe("pluginEntrySchema", () => {
     expect(pluginEntrySchema.parse(valid).id).toBe("time-tracker");
   });
 
-  test("defaults requires_plan and screenshots when omitted", () => {
-    const { requires_plan, screenshots, ...rest } = valid;
+  test("defaults requires_feature and screenshots when omitted", () => {
+    const { requires_feature, screenshots, ...rest } = valid;
     const parsed = pluginEntrySchema.parse(rest);
-    expect(parsed.requires_plan).toBeNull();
+    expect(parsed.requires_feature).toBeNull();
     expect(parsed.screenshots).toEqual([]);
   });
 

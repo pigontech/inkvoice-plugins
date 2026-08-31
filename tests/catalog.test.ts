@@ -30,11 +30,11 @@ describe("the real catalog", () => {
     expect(entries.some((e) => e.status === "planned")).toBe(true);
   });
 
-  test("plan gates match what the overlay registers", () => {
+  test("feature gates match what the overlay registers", () => {
     const byId = Object.fromEntries(entries.map((e) => [e.id, e]));
-    expect(byId["peppol"]!.requires_plan).toBe("peppol");
-    expect(byId["france"]!.requires_plan).toBe("france");
-    expect(byId["time-tracker"]!.requires_plan).toBeNull();
+    expect(byId["peppol"]!.requires_feature).toBe("peppol");
+    expect(byId["france"]!.requires_feature).toBe("france");
+    expect(byId["time-tracker"]!.requires_feature).toBeNull();
   });
 
   test("every shipped plugin declares min_app 0.2.0", () => {
