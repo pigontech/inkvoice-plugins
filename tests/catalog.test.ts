@@ -91,6 +91,9 @@ describe("the CLIs against the real catalog", () => {
   });
 });
 
+// Deliberately exercises the failure path, so a green run still prints one
+// "✗ no plugin entries found under plugins/" and "1 problem found." to stderr.
+// That output is the assertion passing, not a broken suite.
 describe("validate on an empty catalog", () => {
   test("fails rather than reporting zero entries as valid", () => {
     const missing = path.resolve(import.meta.dir, "fixtures", "no-such-directory");
