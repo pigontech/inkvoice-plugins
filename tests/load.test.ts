@@ -20,6 +20,7 @@ describe("loadEntries", () => {
     expect(res.entries).toEqual([]);
     expect(res.errors).toHaveLength(1);
     expect(res.errors[0]!.dir).toBe("broken");
+    expect(res.errors[0]!.message).toContain("invalid YAML");
   });
 
   test("reports a directory whose id does not match its folder name", () => {
@@ -40,5 +41,19 @@ describe("loadEntries", () => {
     const res = loadEntries("tests/fixtures/empty");
     expect(res.entries).toEqual([]);
     expect(res.errors).toEqual([]);
+  });
+
+  test("returns empty when given a file path instead of directory", () => {
+    const res = loadEntries("tests/fixtures/good/alpha/plugin.yaml");
+    expect(res.entries).toEqual([]);
+    expect(res.errors).toEqual([]);
+  });
+
+  test("reports schema violations as errors", () => {
+    const res = loadEntries("tests/fixtures/bad-schema");
+    expect(res.entries).toEqual([]);
+    expect(res.errors).toHaveLength(1);
+    expect(res.errors[0]!.dir).toBe("bad-category");
+    expect(res.errors[0]!.message).toContain("category");
   });
 });

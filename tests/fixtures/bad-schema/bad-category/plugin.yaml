@@ -1,0 +1,9 @@
+id: bad-category
+name: Bad Category
+tagline: This fixture has an invalid category.
+description: Fixture used to test schema violation reporting.
+category: nonsense
+status: available
+availability: both
+icon: Clock
+docs: https://example.com/docs/bad-category
