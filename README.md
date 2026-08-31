@@ -37,6 +37,23 @@ app; this is metadata only.
 | `icon` | A `lucide-react` export name available in **both** consumer versions. `bun run validate` checks this. |
 | `versions` | Newest first. `version` and `min_app` are strict `MAJOR.MINOR.PATCH`. |
 
+### The eight rules
+
+`bun run validate` checks the schema first, then eight rules that span more than
+one field or more than one entry. A failure prints the rule number, so this list
+is what `[rule 4]` refers to.
+
+1. A `planned` entry has no `versions` and no `source`. It describes something
+   that does not exist yet.
+2. An `available` entry has at least one version. It has shipped.
+3. `versions` is newest first and strictly descending. No duplicates.
+4. Read oldest to newest, `min_app` never decreases.
+5. `icon` is a `lucide-react` export present in both consumer versions.
+6. Every `screenshots[].file` exists in the repo.
+7. Ids are unique across the catalog.
+8. Reserved ids are rejected. `catalog` is reserved because the app mounts its
+   own routes under that segment.
+
 ### Versioning a plugin
 
 A plugin's version is its own, not the app's. When you bump the `version` a

@@ -1,14 +1,16 @@
-// The eight cross-field rules from spec A. Schema validation alone cannot
-// express them because each spans multiple fields or multiple entries. Pure
-// and side-effect free: filesystem and icon-list lookups arrive as callbacks
-// so the rules are testable without either.
+// The eight cross-field rules, numbered and listed in README.md. Schema
+// validation alone cannot express them because each spans multiple fields or
+// multiple entries. Pure and side-effect free: filesystem and icon-list lookups
+// arrive as callbacks so the rules are testable without either.
 
 import { RESERVED_PLUGIN_IDS, type PluginEntry } from "./schema";
 import { compare } from "./semver";
 
 export interface Violation {
   id: string;
-  /** Rule number as documented in spec A, for stable error messages. */
+  /** Which of the eight rules failed. Printed as "[rule 4]" by the validate
+   *  CLI, so the numbering is part of the contributor-facing output and matches
+   *  the numbered list in README.md. Do not renumber. */
   rule: number;
   message: string;
 }

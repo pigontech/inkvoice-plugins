@@ -32,9 +32,9 @@ catalogSchema.parse(catalog);
 mkdirSync(DIST, { recursive: true });
 writeFileSync(path.join(DIST, "catalog.v1.json"), `${JSON.stringify(catalog, null, 2)}\n`);
 
-// Screenshots are served from Pages and hotlinked by both consumers. Guard on
-// PLUGINS existing: Task 7 creates plugins/, so before that (and in this repo
-// today) there is nothing to copy.
+// Screenshots are served from Pages and hotlinked by both consumers. Guarded on
+// plugins/ existing so a checkout without it builds an artifact rather than
+// throwing.
 if (existsSync(PLUGINS)) {
   for (const dir of readdirSync(PLUGINS, { withFileTypes: true })) {
     if (!dir.isDirectory()) continue;

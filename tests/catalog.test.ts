@@ -63,8 +63,8 @@ describe("the real catalog", () => {
   });
 });
 
-// End-to-end coverage of the CLIs from Task 6. It lives here rather than in
-// Task 6 because only now is there real data for them to act on.
+// End-to-end coverage of the two CLIs. It lives here, next to the real catalog,
+// because that is the only data that exercises them the way CI does.
 describe("the CLIs against the real catalog", () => {
   test("validate exits 0", async () => {
     const proc = Bun.spawn(["bun", "run", "scripts/validate.ts"], {

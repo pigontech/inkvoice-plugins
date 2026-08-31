@@ -11,7 +11,8 @@ export const DATE = /^\d{4}-\d{2}-\d{2}$/;
 export const PLUGIN_ID = /^[a-z][a-z0-9-]*$/;
 
 /** Ids the app mounts its own routes under, so a plugin may never claim them.
- *  Mirrored by RESERVED_PLUGIN_IDS in the OSS backend registry (spec B). */
+ *  The same list exists as RESERVED_PLUGIN_IDS in the Inkvoice backend's plugin
+ *  registry; the two must stay in step. */
 export const RESERVED_PLUGIN_IDS = ["catalog"] as const;
 
 export const CATEGORIES = [
