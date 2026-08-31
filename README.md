@@ -1,0 +1,67 @@
+# Inkvoice plugins catalog
+
+The public, versioned description of every Inkvoice plugin. Two things read it:
+
+- The **Inkvoice app** (self-hosted and Cloud) fetches it to populate the
+  Plugins settings tab, including plugins your install cannot run and ones that
+  do not exist yet.
+- The **inkvoice.app website** renders `/plugins` and one page per plugin from
+  the same file.
+
+Published artifact:
+`https://pigontech.github.io/inkvoice-plugins/catalog.v1.json`
+
+This repo contains **no plugin code**. Inkvoice plugins are compiled into the
+app; this is metadata only.
+
+## Adding or changing an entry
+
+1. Create `plugins/<id>/plugin.yaml`. Copy an existing one as a starting point.
+   `<id>` must match the `id` inside the file.
+2. Keep the `# yaml-language-server: $schema=../../schema/plugin.schema.json`
+   comment on line one. It gives you completion and inline errors in any editor
+   with the YAML extension installed.
+3. Run `bun install` then `bun run validate`.
+4. Open a PR. CI validates on every PR and publishes on merge to `main`.
+
+### Fields
+
+| Field | Notes |
+|---|---|
+| `id` | Lowercase kebab-case, immutable once published, must match the folder name. Cannot be `catalog`. |
+| `category` | One of `billing`, `compliance`, `productivity`, `integrations`, `reporting`. |
+| `status` | `available` needs at least one version. `planned` must have no `versions` and no `source`. |
+| `availability` | `oss` ships in the self-hosted app, `cloud` only in Inkvoice Cloud, `both` in both. |
+| `requires_plan` | The Cloud plan feature that gates it, or `null`. Must match the plugin's `feature` in code. |
+| `icon` | A `lucide-react` export name available in **both** consumer versions. `bun run validate` checks this. |
+| `versions` | Newest first. `version` and `min_app` are strict `MAJOR.MINOR.PATCH`. |
+
+### Versioning a plugin
+
+A plugin's version is its own, not the app's. When you bump the `version` a
+plugin declares in code, add a matching entry here in the same release, or the
+app will report an update that does not exist.
+
+`min_app` is the lowest Inkvoice version that release runs on. It may stay flat
+or rise across releases, never fall.
+
+## Local commands
+
+```bash
+bun install
+bun run validate     # schema plus the eight cross-field rules
+bun test             # unit tests
+bun run build        # writes dist/catalog.v1.json
+bun run gen:schema   # regenerates schema/*.json from the Zod source
+```
+
+`schema/*.json` is generated. Edit `src/schema.ts` and re-run `gen:schema`; CI
+fails if the committed files are stale.
+
+## Schema versioning
+
+The filename carries the version. Additive changes (a new optional field, a new
+enum value) stay on `v1`, and consumers ignore fields they do not know. A
+breaking change publishes `catalog.v2.json` alongside `v1`, and `v1` keeps
+building for at least one full OSS release cycle, because self-hosted installs
+upgrade on their own schedule.
