@@ -76,6 +76,12 @@ bun run gen:schema   # regenerates schema/*.json from the Zod source
 `schema/*.json` is generated. Edit `src/schema.ts` and re-run `gen:schema`; CI
 fails if the committed files are stale.
 
+Both files describe the contract, from opposite ends. `plugin.schema.json` is
+strict: it validates hand-authored input, so an unknown key is a typo and gets
+rejected. `catalog.v1.schema.json` permits unknown properties, so a consumer
+using it as a validation gate keeps accepting the catalog when an additive v1
+change introduces a field that consumer has not heard of yet.
+
 Screenshot URLs in the artifact are absolute. They point at the Pages
 deployment by default; set `SCREENSHOT_BASE_URL` to build them against another
 host, so a consumer that mirrors the images onto its own domain does not send
@@ -84,12 +90,6 @@ readers to github.io.
 ```bash
 SCREENSHOT_BASE_URL=https://inkvoice.app/plugins bun run build
 ```
-
-Both files describe the contract, from opposite ends. `plugin.schema.json` is
-strict: it validates hand-authored input, so an unknown key is a typo and gets
-rejected. `catalog.v1.schema.json` permits unknown properties, so a consumer
-using it as a validation gate keeps accepting the catalog when an additive v1
-change introduces a field that consumer has not heard of yet.
 
 ## Schema versioning
 
