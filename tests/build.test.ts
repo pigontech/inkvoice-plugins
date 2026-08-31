@@ -1,5 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { buildCatalog, catalogSchema } from "../src/build";
+import {
+  buildCatalog,
+  catalogSchema,
+  DEFAULT_SCREENSHOT_BASE_URL,
+  resolveScreenshotBaseUrl,
+} from "../src/build";
 import type { PluginEntry } from "../src/schema";
 
 const BASE = "https://pigontech.github.io/inkvoice-plugins/plugins";
@@ -103,5 +108,23 @@ describe("buildCatalog", () => {
     const a = JSON.stringify(buildCatalog([available, planned], opts));
     const b = JSON.stringify(buildCatalog([planned, available], opts));
     expect(a).toBe(b);
+  });
+});
+
+describe("resolveScreenshotBaseUrl", () => {
+  test("falls back to the published root when unset", () => {
+    expect(resolveScreenshotBaseUrl(undefined)).toBe(DEFAULT_SCREENSHOT_BASE_URL);
+  });
+
+  test("uses the override when set", () => {
+    expect(resolveScreenshotBaseUrl("https://inkvoice.app/plugins")).toBe(
+      "https://inkvoice.app/plugins",
+    );
+  });
+
+  // A CI variable that is referenced but never defined arrives as "", not
+  // undefined. Taking it literally would emit relative, unusable urls.
+  test("treats an empty value as unset", () => {
+    expect(resolveScreenshotBaseUrl("")).toBe(DEFAULT_SCREENSHOT_BASE_URL);
   });
 });

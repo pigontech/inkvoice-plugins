@@ -66,6 +66,16 @@ export const catalogPassthroughSchema = catalogSchema
 export type ResolvedPlugin = z.infer<typeof resolvedPluginSchema>;
 export type Catalog = z.infer<typeof catalogSchema>;
 
+export const DEFAULT_SCREENSHOT_BASE_URL =
+  "https://pigontech.github.io/inkvoice-plugins/plugins";
+
+/** Resolves the published root for screenshot urls. An empty value counts as
+ *  unset: a CI variable wired in but never defined arrives as "", and taking it
+ *  literally would emit relative urls that no consumer can resolve. */
+export function resolveScreenshotBaseUrl(value: string | undefined): string {
+  return value || DEFAULT_SCREENSHOT_BASE_URL;
+}
+
 export interface BuildOptions {
   /** Published root that screenshot paths are joined onto. */
   screenshotBaseUrl: string;

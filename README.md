@@ -85,7 +85,7 @@ change introduces a field that consumer has not heard of yet.
 Screenshot URLs in the artifact are absolute. They point at the Pages
 deployment by default; set `SCREENSHOT_BASE_URL` to build them against another
 host, so a consumer that mirrors the images onto its own domain does not send
-readers to github.io.
+readers to github.io. An empty value counts as unset.
 
 ```bash
 SCREENSHOT_BASE_URL=https://inkvoice.app/plugins bun run build

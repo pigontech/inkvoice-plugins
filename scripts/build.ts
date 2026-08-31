@@ -5,7 +5,7 @@
 
 import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { buildCatalog, catalogSchema } from "../src/build";
+import { buildCatalog, catalogSchema, resolveScreenshotBaseUrl } from "../src/build";
 import { loadEntries } from "../src/load";
 import { runValidate } from "./validate";
 
@@ -16,8 +16,7 @@ const DIST = path.join(ROOT, "dist");
 // decides this. Default is the Pages deployment; a consumer that mirrors the
 // artifact and the images onto its own domain overrides it at build time,
 // which is what keeps self-hosted browsers off github.io.
-const SCREENSHOT_BASE =
-  process.env.SCREENSHOT_BASE_URL ?? "https://pigontech.github.io/inkvoice-plugins/plugins";
+const SCREENSHOT_BASE = resolveScreenshotBaseUrl(process.env.SCREENSHOT_BASE_URL);
 
 if (runValidate() !== 0) {
   console.error("✗ build aborted: catalog is invalid");
