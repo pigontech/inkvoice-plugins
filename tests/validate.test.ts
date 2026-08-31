@@ -30,8 +30,13 @@ describe("checkEntries", () => {
     expect(checkEntries([entry()], opts)).toEqual([]);
   });
 
-  test("rule 1: planned entries must not carry versions or source", () => {
-    const planned = entry({ status: "planned", source: "https://example.com/src" });
+  test("rule 1: a planned entry must not carry versions", () => {
+    const planned = entry({ status: "planned" });
+    expect(rules(checkEntries([planned], opts))).toContain(1);
+  });
+
+  test("rule 1: a planned entry must not carry source", () => {
+    const planned = entry({ status: "planned", versions: undefined, source: "https://example.com/src" });
     expect(rules(checkEntries([planned], opts))).toContain(1);
   });
 
