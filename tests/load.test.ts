@@ -37,8 +37,16 @@ describe("loadEntries", () => {
     expect(res.errors[0]!.message).toBe("missing plugin.yaml");
   });
 
-  test("returns empty for a directory with no plugins", () => {
-    const res = loadEntries("tests/fixtures/empty");
+  test("returns empty for a directory that does not exist", () => {
+    const res = loadEntries("tests/fixtures/does-not-exist");
+    expect(res.entries).toEqual([]);
+    expect(res.errors).toEqual([]);
+  });
+
+  // Only .gitkeep lives in that fixture, so the directory is real but holds no
+  // plugin directories. Distinct from the missing-directory case above.
+  test("returns empty for an existing directory with no plugin directories", () => {
+    const res = loadEntries("tests/fixtures/truly-empty");
     expect(res.entries).toEqual([]);
     expect(res.errors).toEqual([]);
   });
