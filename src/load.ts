@@ -1,0 +1,66 @@
+// Reads plugins/<id>/plugin.yaml off disk and parses each through the entry
+// schema. Never throws: a malformed file becomes a LoadError so the CLI can
+// report every problem in one run rather than dying on the first.
+
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { parse as parseYaml } from "yaml";
+import { pluginEntrySchema, type PluginEntry } from "./schema";
+
+export interface LoadError {
+  /** Directory name under the plugins root, e.g. "time-tracker". */
+  dir: string;
+  message: string;
+}
+
+export interface LoadResult {
+  entries: PluginEntry[];
+  errors: LoadError[];
+}
+
+export function loadEntries(pluginsDir: string): LoadResult {
+  const entries: PluginEntry[] = [];
+  const errors: LoadError[] = [];
+
+  if (!existsSync(pluginsDir)) return { entries, errors };
+
+  const dirs = readdirSync(pluginsDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort();
+
+  for (const dir of dirs) {
+    const file = path.join(pluginsDir, dir, "plugin.yaml");
+    if (!existsSync(file)) {
+      errors.push({ dir, message: "missing plugin.yaml" });
+      continue;
+    }
+
+    let raw: unknown;
+    try {
+      raw = parseYaml(readFileSync(file, "utf8"));
+    } catch (err) {
+      errors.push({ dir, message: `invalid YAML: ${(err as Error).message}` });
+      continue;
+    }
+
+    const parsed = pluginEntrySchema.safeParse(raw);
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        const at = issue.path.length > 0 ? issue.path.join(".") : "(root)";
+        errors.push({ dir, message: `${at}: ${issue.message}` });
+      }
+      continue;
+    }
+
+    if (parsed.data.id !== dir) {
+      errors.push({ dir, message: `id "${parsed.data.id}" must match its folder name` });
+      continue;
+    }
+
+    entries.push(parsed.data);
+  }
+
+  entries.sort((a, b) => a.id.localeCompare(b.id));
+  return { entries, errors };
+}

@@ -1,0 +1,13 @@
+id: alpha
+name: Alpha
+tagline: The first fixture plugin.
+description: Fixture used by the loader tests.
+category: productivity
+status: available
+availability: both
+icon: Clock
+docs: https://example.com/docs/alpha
+versions:
+  - version: "1.0.0"
+    min_app: "0.2.0"
+    released: "2026-01-01"

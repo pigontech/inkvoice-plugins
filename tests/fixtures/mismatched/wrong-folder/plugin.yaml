@@ -1,0 +1,9 @@
+id: some-other-id
+name: Mismatched
+tagline: The id does not match the folder name.
+description: Fixture used by the loader tests.
+category: productivity
+status: planned
+availability: oss
+icon: Clock
+docs: https://example.com/docs/mismatched

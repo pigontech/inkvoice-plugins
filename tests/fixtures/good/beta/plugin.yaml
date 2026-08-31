@@ -1,0 +1,10 @@
+id: beta
+name: Beta
+tagline: The second fixture plugin.
+description: Fixture used by the loader tests.
+category: billing
+status: planned
+availability: cloud
+requires_plan: pro
+icon: Wallet
+docs: https://example.com/docs/beta
