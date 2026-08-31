@@ -43,6 +43,23 @@ export const catalogSchema = z
   })
   .strict();
 
+// The schemas above are strict because they gate our own builder: a key we did
+// not mean to emit is a bug and should fail the build. The published contract
+// document is the opposite. v1 promises that additive changes stay on v1 and
+// consumers ignore fields they do not know, so a consumer using the emitted
+// JSON Schema as a validation gate must not reject a catalog that gained an
+// optional field. These passthrough variants are derived from the strict ones,
+// so they cannot drift, and are used only for schema generation.
+const resolvedScreenshotPassthroughSchema = resolvedScreenshotSchema.passthrough();
+
+const resolvedPluginPassthroughSchema = resolvedPluginSchema
+  .extend({ screenshots: z.array(resolvedScreenshotPassthroughSchema) })
+  .passthrough();
+
+export const catalogPassthroughSchema = catalogSchema
+  .extend({ plugins: z.array(resolvedPluginPassthroughSchema) })
+  .passthrough();
+
 export type ResolvedPlugin = z.infer<typeof resolvedPluginSchema>;
 export type Catalog = z.infer<typeof catalogSchema>;
 

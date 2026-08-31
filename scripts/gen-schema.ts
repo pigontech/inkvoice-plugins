@@ -7,7 +7,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import { catalogSchema } from "../src/build";
+import { catalogPassthroughSchema } from "../src/build";
 import { pluginEntrySchema } from "../src/schema";
 
 const ROOT = path.resolve(import.meta.dir, "..");
@@ -20,4 +20,4 @@ function emit(file: string, json: unknown): void {
 
 mkdirSync(OUT, { recursive: true });
 emit("plugin.schema.json", zodToJsonSchema(pluginEntrySchema, { name: "PluginEntry" }));
-emit("catalog.schema.json", zodToJsonSchema(catalogSchema, { name: "Catalog" }));
+emit("catalog.v1.schema.json", zodToJsonSchema(catalogPassthroughSchema, { name: "Catalog" }));

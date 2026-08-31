@@ -95,7 +95,7 @@
                     "url",
                     "alt"
                   ],
-                  "additionalProperties": false
+                  "additionalProperties": true
                 }
               },
               "latest": {
@@ -155,7 +155,7 @@
               "latest",
               "versions"
             ],
-            "additionalProperties": false
+            "additionalProperties": true
           }
         }
       },
@@ -164,7 +164,7 @@
         "generated_at",
         "plugins"
       ],
-      "additionalProperties": false
+      "additionalProperties": true
     }
   },
   "$schema": "http://json-schema.org/draft-07/schema#"

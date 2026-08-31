@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import { catalogSchema } from "../src/build";
+import { catalogPassthroughSchema } from "../src/build";
 import { pluginEntrySchema } from "../src/schema";
 
 // These committed files are generated from the Zod source. CI runs
@@ -13,8 +13,8 @@ describe("generated JSON Schema files", () => {
     expect(readFileSync("schema/plugin.schema.json", "utf8")).toBe(expected);
   });
 
-  test("catalog.schema.json matches the Zod source", () => {
-    const expected = `${JSON.stringify(zodToJsonSchema(catalogSchema, { name: "Catalog" }), null, 2)}\n`;
-    expect(readFileSync("schema/catalog.schema.json", "utf8")).toBe(expected);
+  test("catalog.v1.schema.json matches the Zod source", () => {
+    const expected = `${JSON.stringify(zodToJsonSchema(catalogPassthroughSchema, { name: "Catalog" }), null, 2)}\n`;
+    expect(readFileSync("schema/catalog.v1.schema.json", "utf8")).toBe(expected);
   });
 });
