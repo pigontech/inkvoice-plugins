@@ -12,7 +12,12 @@ import { runValidate } from "./validate";
 const ROOT = path.resolve(import.meta.dir, "..");
 const PLUGINS = path.join(ROOT, "plugins");
 const DIST = path.join(ROOT, "dist");
-const SCREENSHOT_BASE = "https://pigontech.github.io/inkvoice-plugins/plugins";
+// Screenshot URLs in the artifact are absolute, so whoever serves the images
+// decides this. Default is the Pages deployment; a consumer that mirrors the
+// artifact and the images onto its own domain overrides it at build time,
+// which is what keeps self-hosted browsers off github.io.
+const SCREENSHOT_BASE =
+  process.env.SCREENSHOT_BASE_URL ?? "https://pigontech.github.io/inkvoice-plugins/plugins";
 
 if (runValidate() !== 0) {
   console.error("✗ build aborted: catalog is invalid");
