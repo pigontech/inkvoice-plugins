@@ -19,6 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
+      - run: bun run typecheck
       - run: bun run validate
       - run: bun test
       # The committed JSON Schema files are generated from the Zod source.
