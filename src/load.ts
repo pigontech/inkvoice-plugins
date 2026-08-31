@@ -31,6 +31,9 @@ export function loadEntries(pluginsDir: string): LoadResult {
     return { entries, errors };
   }
 
+  // Default sort: UTF-16 code unit order, the same ordinal comparison the
+  // builder uses. Locale-aware collation would make the output depend on the
+  // machine it was built on.
   const dirs = dirents
     .filter((d) => d.isDirectory())
     .map((d) => d.name)
@@ -77,6 +80,7 @@ export function loadEntries(pluginsDir: string): LoadResult {
     entries.push(parsed.data);
   }
 
-  entries.sort((a, b) => a.id.localeCompare(b.id));
+  // No sort here: dirs is already ordered, and an entry is only kept when its
+  // id equals its directory name, so entries comes out ordered by id.
   return { entries, errors };
 }

@@ -67,7 +67,10 @@ export function buildCatalog(entries: PluginEntry[], opts: BuildOptions): Catalo
   const base = opts.screenshotBaseUrl.replace(/\/+$/, "");
 
   const plugins: ResolvedPlugin[] = [...entries]
-    .sort((a, b) => a.id.localeCompare(b.id))
+    // Ordinal, not localeCompare: collation is locale-dependent (under da-DK
+    // "aa" sorts after "z"), and the artifact must be byte-identical wherever
+    // it is built.
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
     .map((e) => {
       const versions = e.versions ?? [];
       return {
