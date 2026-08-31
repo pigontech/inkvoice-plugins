@@ -57,10 +57,20 @@ describe("pluginEntrySchema", () => {
   });
 
   test("accepts a screenshot file directly inside screenshots/", () => {
-    const screenshots = [{ file: "screenshots/live-timer_01.png", alt: "Timer" }];
-    expect(pluginEntrySchema.parse({ ...valid, screenshots }).screenshots[0]!.file).toBe(
-      "screenshots/live-timer_01.png",
-    );
+    for (const file of ["timer.png", "live-timer.png", "v1_shot.png", "a.png"]) {
+      const screenshots = [{ file: `screenshots/${file}`, alt: "Timer" }];
+      expect(pluginEntrySchema.parse({ ...valid, screenshots }).screenshots[0]!.file).toBe(
+        `screenshots/${file}`,
+      );
+    }
+  });
+
+  // "screenshots/.." names the plugin directory, which exists, so rule 6 would
+  // pass it through to a url ending in "/..".
+  test("rejects a bare dot or dot-dot as the screenshot file name", () => {
+    for (const file of ["screenshots/..", "screenshots/."]) {
+      expect(() => pluginEntrySchema.parse({ ...valid, screenshots: [{ file, alt: "A" }] })).toThrow();
+    }
   });
 
   test("rejects a screenshot file outside screenshots/", () => {

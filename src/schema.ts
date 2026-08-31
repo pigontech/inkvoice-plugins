@@ -13,8 +13,11 @@ export const PLUGIN_ID = /^[a-z][a-z0-9-]*$/;
 /** Screenshots are published by copying plugins/<id>/screenshots/ into dist/,
  *  and the builder turns this path into an absolute URL under that directory.
  *  Anything outside it would validate, get a URL, and 404, so only a plain file
- *  name directly inside screenshots/ is accepted. */
-export const SCREENSHOT_FILE = /^screenshots\/[A-Za-z0-9._-]+$/;
+ *  name directly inside screenshots/ is accepted. The leading character must be
+ *  alphanumeric, which is what stops a bare "." or ".." from qualifying as the
+ *  file name: "screenshots/.." names the plugin directory itself, and the
+ *  existence check would happily confirm it. */
+export const SCREENSHOT_FILE = /^screenshots\/[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
 /** Ids the app mounts its own routes under, so a plugin may never claim them.
  *  The same list exists as RESERVED_PLUGIN_IDS in the Inkvoice backend's plugin
