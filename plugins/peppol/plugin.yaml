@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schema/plugin.schema.json
+id: peppol
+name: PEPPOL Managed Transport
+tagline: Send and receive PEPPOL documents without running your own access point.
+description: |
+  Routes your PEPPOL e-invoices through Inkvoice Cloud's managed access point,
+  so you do not have to contract with a provider or operate an AS4 endpoint
+  yourself. Includes a monthly send and receive quota.
+
+  The PEPPOL format itself is built into the self-hosted app. This plugin only
+  provides the managed delivery path.
+category: compliance
+status: available
+availability: cloud
+requires_plan: peppol
+icon: Network
+docs: https://github.com/pigontech/inkvoice/blob/main/docs/features/peppol-transport.md
+versions:
+  - version: "1.0.0"
+    min_app: "0.2.0"
+    released: "2026-06-08"
+    changelog: Managed PEPPOL access point with monthly quota and usage reporting.

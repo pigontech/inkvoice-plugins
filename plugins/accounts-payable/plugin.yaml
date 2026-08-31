@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../schema/plugin.schema.json
+id: accounts-payable
+name: Accounts Payable
+tagline: Track vendors, bills and purchase orders alongside what you invoice.
+description: |
+  Money going out, in the same place as money coming in: vendor records, bills
+  against them, and purchase orders.
+
+  Not built yet. It matters for small agencies and is mostly noise for solo
+  freelancers, so we want to see real demand before building it. If you would
+  use this, say so.
+category: billing
+status: planned
+availability: both
+requires_plan: null
+icon: Receipt
+docs: https://github.com/pigontech/inkvoice/blob/main/docs/features/index.md

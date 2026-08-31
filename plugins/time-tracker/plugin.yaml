@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schema/plugin.schema.json
+id: time-tracker
+name: Time Tracker
+tagline: Track billable hours and turn them into invoices.
+description: |
+  Track time against projects with a live timer or manual entries, set billable
+  rates per project, and generate a draft invoice from everything unbilled in
+  one step.
+
+  Enabled by default on new installs. Time entries live alongside your invoices
+  in the same database, so nothing leaves your server.
+category: productivity
+status: available
+availability: both
+requires_plan: null
+icon: Clock
+docs: https://github.com/pigontech/inkvoice/blob/main/docs/features/plugins.md
+source: https://github.com/pigontech/inkvoice/tree/main/packages/backend/src/plugins/time-tracker
+versions:
+  - version: "1.0.0"
+    min_app: "0.2.0"
+    released: "2026-06-08"
+    changelog: Projects, manual and timer entries, billable rates, draft invoice from unbilled time.
