@@ -43,11 +43,20 @@ export const catalogSchema = z
 // consumers ignore fields they do not know, so a consumer using the emitted
 // JSON Schema as a validation gate must not reject a catalog that gained an
 // optional field. These passthrough variants are derived from the strict ones,
-// so they cannot drift, and are used only for schema generation.
+// so they cannot drift, and are used only for schema generation. Every level of
+// the artifact needs one, including the version objects: an optional field
+// added to a version entry is as ordinary an additive v1 change as any other.
+// versionSchema itself stays strict, because pluginEntrySchema validates
+// hand-authored input where an unknown key is a typo.
 const resolvedScreenshotPassthroughSchema = resolvedScreenshotSchema.passthrough();
+const versionPassthroughSchema = versionSchema.passthrough();
 
 const resolvedPluginPassthroughSchema = resolvedPluginSchema
-  .extend({ screenshots: z.array(resolvedScreenshotPassthroughSchema) })
+  .extend({
+    screenshots: z.array(resolvedScreenshotPassthroughSchema),
+    latest: versionPassthroughSchema.nullable(),
+    versions: z.array(versionPassthroughSchema),
+  })
   .passthrough();
 
 export const catalogPassthroughSchema = catalogSchema

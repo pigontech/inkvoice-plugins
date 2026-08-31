@@ -136,7 +136,7 @@
                       "min_app",
                       "released"
                     ],
-                    "additionalProperties": false
+                    "additionalProperties": true
                   },
                   {
                     "type": "null"
