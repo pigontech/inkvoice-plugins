@@ -4,10 +4,17 @@ import path from "node:path";
 import { buildCatalog, catalogSchema } from "../src/build";
 import { loadEntries } from "../src/load";
 import { sharedLucideIcons } from "../src/lucide";
+import { SEMVER } from "../src/schema";
+import { compare } from "../src/semver";
 import { checkEntries } from "../src/validate";
 
 const PLUGINS = path.resolve(import.meta.dir, "..", "plugins");
 const { entries, errors } = loadEntries(PLUGINS);
+
+/** The released Inkvoice version, from inkvoice/package.json (currently 0.2.0).
+ *  Bump it when the app releases. A plugin may not require an app that does not
+ *  exist yet, but it is free to require any version up to this one. */
+const CURRENT_APP_VERSION = "0.2.0";
 
 describe("the real catalog", () => {
   test("loads with no schema errors", () => {
@@ -37,9 +44,12 @@ describe("the real catalog", () => {
     expect(byId["time-tracker"]!.requires_feature).toBeNull();
   });
 
-  test("every shipped plugin declares min_app 0.2.0", () => {
+  test("every shipped release requires an app version that exists", () => {
     for (const e of entries.filter((x) => x.status === "available")) {
-      expect(e.versions![0]!.min_app).toBe("0.2.0");
+      for (const v of e.versions ?? []) {
+        expect(v.min_app).toMatch(SEMVER);
+        expect(compare(v.min_app, CURRENT_APP_VERSION)).toBeLessThanOrEqual(0);
+      }
     }
   });
 

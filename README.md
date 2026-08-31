@@ -21,7 +21,8 @@ app; this is metadata only.
 2. Keep the `# yaml-language-server: $schema=../../schema/plugin.schema.json`
    comment on line one. It gives you completion and inline errors in any editor
    with the YAML extension installed.
-3. Run `bun install` then `bun run validate`.
+3. Run `bun install`, then `bun run validate` and `bun test`. CI runs both, so
+   a green `validate` on its own is not enough.
 4. Open a PR. CI validates on every PR and publishes on merge to `main`.
 
 ### Fields
