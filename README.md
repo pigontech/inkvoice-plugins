@@ -65,3 +65,7 @@ enum value) stay on `v1`, and consumers ignore fields they do not know. A
 breaking change publishes `catalog.v2.json` alongside `v1`, and `v1` keeps
 building for at least one full OSS release cycle, because self-hosted installs
 upgrade on their own schedule.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Contributions are accepted under the same terms.
