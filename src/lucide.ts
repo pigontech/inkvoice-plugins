@@ -8,9 +8,14 @@ import * as lucideApp from "lucide-app";
 import * as lucideSite from "lucide-site";
 
 /** Icon components are the PascalCase exports. Everything else (helpers such as
- *  createLucideIcon, lowercase aliases, default) is filtered out. */
-function iconNames(mod: Record<string, unknown>): Set<string> {
-  return new Set(Object.keys(mod).filter((name) => /^[A-Z][A-Za-z0-9]*$/.test(name)));
+ *  createLucideIcon, lowercase aliases, default) is filtered out. "Icon" is also
+ *  excluded even though it is PascalCase: it is lucide's generic base renderer,
+ *  not a glyph, and takes an iconNode prop rather than rendering anything on its
+ *  own, so a catalog entry naming it would pass validation and render blank. */
+export function iconNames(mod: Record<string, unknown>): Set<string> {
+  return new Set(
+    Object.keys(mod).filter((name) => /^[A-Z][A-Za-z0-9]*$/.test(name) && name !== "Icon"),
+  );
 }
 
 export function sharedLucideIcons(): Set<string> {
