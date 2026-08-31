@@ -4,30 +4,24 @@
 // a repo it does not know about.
 
 import { z } from "zod";
-import {
-  AVAILABILITIES,
-  CATEGORIES,
-  STATUSES,
-  versionSchema,
-  type PluginEntry,
-} from "./schema";
+import { pluginEntrySchema, versionSchema, type PluginEntry } from "./schema";
 
 export const resolvedScreenshotSchema = z
   .object({ url: z.string().url(), alt: z.string().min(1) })
   .strict();
 
-export const resolvedPluginSchema = z
-  .object({
-    id: z.string(),
-    name: z.string(),
-    tagline: z.string(),
-    description: z.string(),
-    category: z.enum(CATEGORIES),
-    status: z.enum(STATUSES),
-    availability: z.enum(AVAILABILITIES),
-    requires_feature: z.string().nullable(),
-    icon: z.string(),
-    docs: z.string().url(),
+// Derived from the entry schema rather than restated, so a field added to
+// pluginEntrySchema shows up here (and in the artifact's type) instead of being
+// silently dropped. Only the fields the build actually transforms are
+// overridden: the optional ones are normalised to explicit nulls or empty
+// arrays so consumers never branch on "absent versus null", and latest is
+// computed.
+export const resolvedPluginSchema = pluginEntrySchema
+  .omit({ source: true, screenshots: true, versions: true })
+  .extend({
+    // Same value, minus the authoring default: the artifact always writes this
+    // key, so it must stay required in the published contract.
+    requires_feature: z.string().min(1).nullable(),
     source: z.string().url().nullable(),
     screenshots: z.array(resolvedScreenshotSchema),
     latest: versionSchema.nullable(),

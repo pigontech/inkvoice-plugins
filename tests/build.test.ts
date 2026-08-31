@@ -88,6 +88,17 @@ describe("buildCatalog", () => {
     expect(() => catalogSchema.parse(buildCatalog([available, planned], opts))).not.toThrow();
   });
 
+  // Guards against a field being added to pluginEntrySchema and then quietly
+  // never reaching the artifact because the mapper was not updated.
+  test("a resolved plugin has exactly the expected keys", () => {
+    const cat = buildCatalog([available], opts);
+    expect(Object.keys(cat.plugins[0]!).sort()).toEqual([
+      "availability", "category", "description", "docs", "icon", "id", "latest",
+      "name", "requires_feature", "screenshots", "source", "status", "tagline",
+      "versions",
+    ]);
+  });
+
   test("is deterministic for the same inputs", () => {
     const a = JSON.stringify(buildCatalog([available, planned], opts));
     const b = JSON.stringify(buildCatalog([planned, available], opts));
