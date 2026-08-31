@@ -56,6 +56,24 @@ describe("pluginEntrySchema", () => {
     expect(() => pluginEntrySchema.parse({ ...valid, colour: "blue" })).toThrow();
   });
 
+  test("accepts a screenshot file directly inside screenshots/", () => {
+    const screenshots = [{ file: "screenshots/live-timer_01.png", alt: "Timer" }];
+    expect(pluginEntrySchema.parse({ ...valid, screenshots }).screenshots[0]!.file).toBe(
+      "screenshots/live-timer_01.png",
+    );
+  });
+
+  test("rejects a screenshot file outside screenshots/", () => {
+    const screenshots = [{ file: "images/shot.png", alt: "Shot" }];
+    expect(() => pluginEntrySchema.parse({ ...valid, screenshots })).toThrow();
+  });
+
+  test("rejects a screenshot path that tries to traverse out of the plugin", () => {
+    for (const file of ["../../README.md", "screenshots/../../README.md", "/etc/passwd"]) {
+      expect(() => pluginEntrySchema.parse({ ...valid, screenshots: [{ file, alt: "A" }] })).toThrow();
+    }
+  });
+
   test("rejects an empty screenshot alt", () => {
     const screenshots = [{ file: "screenshots/a.png", alt: "" }];
     expect(() => pluginEntrySchema.parse({ ...valid, screenshots })).toThrow();

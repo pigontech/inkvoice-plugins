@@ -10,6 +10,12 @@ export const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 export const DATE = /^\d{4}-\d{2}-\d{2}$/;
 export const PLUGIN_ID = /^[a-z][a-z0-9-]*$/;
 
+/** Screenshots are published by copying plugins/<id>/screenshots/ into dist/,
+ *  and the builder turns this path into an absolute URL under that directory.
+ *  Anything outside it would validate, get a URL, and 404, so only a plain file
+ *  name directly inside screenshots/ is accepted. */
+export const SCREENSHOT_FILE = /^screenshots\/[A-Za-z0-9._-]+$/;
+
 /** Ids the app mounts its own routes under, so a plugin may never claim them.
  *  The same list exists as RESERVED_PLUGIN_IDS in the Inkvoice backend's plugin
  *  registry; the two must stay in step. */
@@ -36,7 +42,7 @@ export const versionSchema = z
 
 export const screenshotSchema = z
   .object({
-    file: z.string().min(1),
+    file: z.string().regex(SCREENSHOT_FILE, "must be screenshots/<filename>"),
     alt: z.string().min(1, "alt text is required"),
   })
   .strict();
