@@ -7,6 +7,7 @@ import { sharedLucideIcons } from "../src/lucide";
 import { SEMVER } from "../src/schema";
 import { compare } from "../src/semver";
 import { checkEntries } from "../src/validate";
+import { runValidate } from "../scripts/validate";
 
 const PLUGINS = path.resolve(import.meta.dir, "..", "plugins");
 const { entries, errors } = loadEntries(PLUGINS);
@@ -87,5 +88,12 @@ describe("the CLIs against the real catalog", () => {
     expect(written.schema).toBe(1);
     expect(written.plugins).toHaveLength(entries.length);
     expect(written.plugins.map((p: { id: string }) => p.id)).toContain("time-tracker");
+  });
+});
+
+describe("validate on an empty catalog", () => {
+  test("fails rather than reporting zero entries as valid", () => {
+    const missing = path.resolve(import.meta.dir, "fixtures", "no-such-directory");
+    expect(runValidate(missing)).toBe(1);
   });
 });
