@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { pluginEntrySchema } from "../src/schema";
+import { PLUGIN_ID, pluginEntrySchema } from "../src/schema";
 
 const valid = {
   id: "time-tracker",
@@ -87,5 +87,14 @@ describe("pluginEntrySchema", () => {
   test("rejects an empty screenshot alt", () => {
     const screenshots = [{ file: "screenshots/a.png", alt: "" }];
     expect(() => pluginEntrySchema.parse({ ...valid, screenshots })).toThrow();
+  });
+});
+
+describe("PLUGIN_ID bounds", () => {
+  test("accepts a 64-character id and rejects a 65-character one", () => {
+    // The site's vote endpoint and sync script both cap ids at 64. An
+    // unbounded pattern here would publish ids that fail there at runtime.
+    expect(PLUGIN_ID.test(`a${"b".repeat(63)}`)).toBe(true);
+    expect(PLUGIN_ID.test(`a${"b".repeat(64)}`)).toBe(false);
   });
 });

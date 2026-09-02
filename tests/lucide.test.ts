@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as lucideApp from "lucide-app";
 import * as lucideSite from "lucide-site";
-import { iconNames, sharedLucideIcons } from "../src/lucide";
+import { iconNames, renderableIcons, sharedLucideIcons } from "../src/lucide";
+import { loadEntries } from "../src/load";
 
 describe("sharedLucideIcons", () => {
   test("returns a non-trivial set", () => {
@@ -39,5 +40,28 @@ describe("sharedLucideIcons", () => {
     expect(shared.size).toBeLessThan(app.size);
     expect(shared.size).toBeLessThan(site.size);
     expect([...shared].every((n) => app.has(n) && site.has(n))).toBe(true);
+  });
+});
+
+describe("renderableIcons", () => {
+  test("is the icons.json set, and every name really is a shared lucide export", () => {
+    const renderable = renderableIcons();
+    const shared = sharedLucideIcons();
+    expect(renderable.size).toBeGreaterThan(0);
+    for (const name of renderable) expect(shared.has(name)).toBe(true);
+  });
+
+  test("is far narrower than the lucide intersection, which is the point", () => {
+    // The intersection admits about a thousand names that both consumers would
+    // render as a puzzle-piece fallback. Validating against it alone made rule
+    // 5 look strict while enforcing nothing a reader would notice.
+    expect(renderableIcons().size).toBeLessThan(sharedLucideIcons().size / 10);
+  });
+
+  test("every seeded plugin's icon is renderable", () => {
+    const renderable = renderableIcons();
+    const { entries } = loadEntries("plugins");
+    expect(entries.length).toBeGreaterThan(0);
+    for (const e of entries) expect(renderable.has(e.icon)).toBe(true);
   });
 });

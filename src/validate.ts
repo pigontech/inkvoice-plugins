@@ -71,7 +71,7 @@ export function checkEntries(entries: PluginEntry[], opts: ValidateOptions): Vio
 
     // Rule 5: the icon must render in every consumer.
     if (!opts.iconAllowlist.has(e.icon)) {
-      violations.push({ id: e.id, rule: 5, message: `icon "${e.icon}" is not a shared lucide export` });
+      violations.push({ id: e.id, rule: 5, message: `icon "${e.icon}" is not in icons.json, so every consumer would render a fallback` });
     }
 
     // Rule 6: screenshots must actually be in the repo.

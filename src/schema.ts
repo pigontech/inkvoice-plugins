@@ -8,7 +8,11 @@ import { z } from "zod";
 /** Strict MAJOR.MINOR.PATCH. No prerelease, no build metadata. */
 export const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 export const DATE = /^\d{4}-\d{2}-\d{2}$/;
-export const PLUGIN_ID = /^[a-z][a-z0-9-]*$/;
+// Bounded at 64 characters to match the consumers. The marketing site's vote
+// endpoint and its sync script both cap ids there, so an unbounded pattern here
+// would accept an id that passes catalog CI and is then rejected at runtime by
+// the surface it was published for.
+export const PLUGIN_ID = /^[a-z][a-z0-9-]{0,63}$/;
 
 /** Screenshots are published by copying plugins/<id>/screenshots/ into dist/,
  *  and the builder turns this path into an absolute URL under that directory.

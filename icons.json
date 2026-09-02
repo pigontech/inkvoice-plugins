@@ -1,0 +1,4 @@
+{
+  "comment": "Icon names the catalog's consumers actually render. Both the app (packages/frontend/src/plugins/icon-map.ts) and the marketing site (src/plugins.tsx) resolve a catalog icon through a curated map and fall back to a puzzle piece for anything else, so validating only against lucide's exports admits roughly a thousand names that would silently render as a fallback. Adding an icon here means adding it to BOTH consumer maps in the same change.",
+  "icons": ["Clock", "FileCheck", "Network", "Receipt"]
+}

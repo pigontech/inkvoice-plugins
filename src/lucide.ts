@@ -6,6 +6,7 @@
 
 import * as lucideApp from "lucide-app";
 import * as lucideSite from "lucide-site";
+import rendered from "../icons.json";
 
 /** Icon components are the PascalCase exports. Everything else (helpers such as
  *  createLucideIcon, lowercase aliases, default) is filtered out. "Icon" is also
@@ -22,4 +23,27 @@ export function sharedLucideIcons(): Set<string> {
   const app = iconNames(lucideApp as Record<string, unknown>);
   const site = iconNames(lucideSite as Record<string, unknown>);
   return new Set([...app].filter((name) => site.has(name)));
+}
+
+/**
+ * The set an entry's icon must belong to: names lucide exports in BOTH consumer
+ * versions AND that both consumers actually render.
+ *
+ * The lucide intersection alone is not the real constraint. Both consumers
+ * resolve an icon through a small curated map and fall back to a puzzle piece,
+ * so an icon that clears the intersection but is missing from those maps passes
+ * validation and then renders as a fallback in every surface, silently. The
+ * intersection is still applied, so icons.json cannot name something lucide
+ * does not export.
+ */
+export function renderableIcons(): Set<string> {
+  const shared = sharedLucideIcons();
+  const declared: string[] = rendered.icons;
+  const missing = declared.filter((name) => !shared.has(name));
+  if (missing.length > 0) {
+    throw new Error(
+      `icons.json names icons that are not shared lucide exports: ${missing.join(", ")}`,
+    );
+  }
+  return new Set(declared);
 }

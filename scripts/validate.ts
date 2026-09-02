@@ -7,7 +7,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { loadEntries } from "../src/load";
-import { sharedLucideIcons } from "../src/lucide";
+import { renderableIcons } from "../src/lucide";
 import { checkEntries } from "../src/validate";
 
 const ROOT = path.resolve(import.meta.dir, "..");
@@ -21,7 +21,7 @@ export function runValidate(pluginsDir: string = PLUGINS): number {
   }
 
   const violations = checkEntries(entries, {
-    iconAllowlist: sharedLucideIcons(),
+    iconAllowlist: renderableIcons(),
     screenshotExists: (id, file) => existsSync(path.join(pluginsDir, id, file)),
   });
 
