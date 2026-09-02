@@ -3,6 +3,8 @@
 // understand the versions array or resolve a relative screenshot path against
 // a repo it does not know about.
 
+import { cpSync, copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
 import { z } from "zod";
 import { pluginEntrySchema, versionSchema, type PluginEntry } from "./schema";
 
@@ -114,4 +116,67 @@ export function buildCatalog(entries: PluginEntry[], opts: BuildOptions): Catalo
     });
 
   return { schema: 1, generated_at: opts.generatedAt, plugins };
+}
+
+// The Pages deployment is a plain static upload of dist/, so the contract
+// documents travel with the artifact: the two JSON Schemas are copied next to
+// it and a pointer page makes the deployment root navigable instead of 404.
+// Kept here rather than in scripts/build.ts so tests can exercise it against
+// a tmpdir without triggering a full build.
+
+const PAGES_INDEX_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inkvoice Plugins</title>
+<meta name="robots" content="noindex" />
+</head>
+<body>
+<h1>Inkvoice Plugins</h1>
+<p>First party plugins for the open source Inkvoice invoicing dashboard. This
+deployment serves the machine readable catalog and the schemas that define it.</p>
+<ul>
+<li><a href="catalog.v1.json">catalog.v1.json</a>, the artifact the app and the
+marketing site consume</li>
+<li><a href="schema/catalog.v1.schema.json">schema/catalog.v1.schema.json</a>, the
+catalog envelope schema</li>
+<li><a href="schema/plugin.schema.json">schema/plugin.schema.json</a>, the plugin
+entry schema</li>
+<li><a href="https://github.com/pigontech/inkvoice-plugins">Source repository</a></li>
+</ul>
+</body>
+</html>
+`;
+
+export interface EmitDistInput {
+  outDir: string;
+  catalog: z.infer<typeof catalogSchema>;
+  /** Repo schema/ dir holding the generated catalog and plugin schemas. */
+  schemaDir: string;
+  /** Repo plugins/ dir; when present, screenshots/ subtrees are copied too. */
+  pluginsDir?: string;
+}
+
+export function emitDist({ outDir, catalog, schemaDir, pluginsDir }: EmitDistInput): void {
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(path.join(outDir, "catalog.v1.json"), `${JSON.stringify(catalog, null, 2)}\n`);
+
+  mkdirSync(path.join(outDir, "schema"), { recursive: true });
+  for (const file of ["catalog.v1.schema.json", "plugin.schema.json"]) {
+    copyFileSync(path.join(schemaDir, file), path.join(outDir, "schema", file));
+  }
+
+  // Guarded on plugins/ existing so a checkout without it builds an artifact
+  // rather than throwing.
+  if (pluginsDir && existsSync(pluginsDir)) {
+    for (const dir of readdirSync(pluginsDir, { withFileTypes: true })) {
+      if (!dir.isDirectory()) continue;
+      const from = path.join(pluginsDir, dir.name, "screenshots");
+      if (!existsSync(from)) continue;
+      cpSync(from, path.join(outDir, "plugins", dir.name, "screenshots"), { recursive: true });
+    }
+  }
+
+  writeFileSync(path.join(outDir, "index.html"), PAGES_INDEX_HTML);
 }

@@ -11,6 +11,10 @@ The public, versioned description of every Inkvoice plugin. Two things read it:
 Published artifact:
 `https://pigontech.github.io/inkvoice-plugins/catalog.v1.json`
 
+Schemas (generated from the Zod source, published next to the artifact):
+`https://pigontech.github.io/inkvoice-plugins/schema/catalog.v1.schema.json` and
+`https://pigontech.github.io/inkvoice-plugins/schema/plugin.schema.json`
+
 This repo contains **no plugin code**. Inkvoice plugins are compiled into the
 app; this is metadata only.
 
@@ -69,7 +73,7 @@ or rise across releases, never fall.
 bun install
 bun run validate     # schema plus the eight cross-field rules
 bun test             # unit tests
-bun run build        # writes dist/catalog.v1.json
+bun run build        # writes dist/ (catalog.v1.json, index.html, schema/, screenshots)
 bun run gen:schema   # regenerates schema/*.json from the Zod source
 ```
 

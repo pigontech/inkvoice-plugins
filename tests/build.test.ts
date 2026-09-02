@@ -1,8 +1,12 @@
 import { describe, expect, test } from "bun:test";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import {
   buildCatalog,
   catalogSchema,
   DEFAULT_SCREENSHOT_BASE_URL,
+  emitDist,
   resolveScreenshotBaseUrl,
 } from "../src/build";
 import type { PluginEntry } from "../src/schema";
@@ -126,5 +130,29 @@ describe("resolveScreenshotBaseUrl", () => {
   // undefined. Taking it literally would emit relative, unusable urls.
   test("treats an empty value as unset", () => {
     expect(resolveScreenshotBaseUrl("")).toBe(DEFAULT_SCREENSHOT_BASE_URL);
+  });
+});
+
+describe("emitDist", () => {
+  test("writes the artifact, the index page and both schemas into the out dir", () => {
+    const outDir = mkdtempSync(path.join(tmpdir(), "emit-dist-"));
+    try {
+      const catalog = buildCatalog([available], opts);
+      emitDist({
+        outDir,
+        catalog,
+        schemaDir: path.resolve(import.meta.dir, "..", "schema"),
+      });
+      expect(existsSync(path.join(outDir, "catalog.v1.json"))).toBe(true);
+      expect(existsSync(path.join(outDir, "index.html"))).toBe(true);
+      expect(existsSync(path.join(outDir, "schema", "catalog.v1.schema.json"))).toBe(true);
+      expect(existsSync(path.join(outDir, "schema", "plugin.schema.json"))).toBe(true);
+      const html = readFileSync(path.join(outDir, "index.html"), "utf8");
+      expect(html).toContain("Inkvoice Plugins");
+      expect(html).toContain('href="catalog.v1.json"');
+      expect(html).toContain('href="schema/catalog.v1.schema.json"');
+    } finally {
+      rmSync(outDir, { recursive: true, force: true });
+    }
   });
 });
