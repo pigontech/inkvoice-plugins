@@ -1,10 +1,11 @@
 # yaml-language-server: $schema=../../schema/plugin.schema.json
 id: france
-name: France Managed PDP
-tagline: Send French e-invoices through a partner platform, no PDP contract needed.
+name: France Managed Delivery
+tagline: Send French e-invoices through an approved platform, no platform contract needed.
 description: |
-  Routes French e-invoices through Inkvoice Cloud's partner PDP, covering
-  registration status and a monthly send and receive quota.
+  Routes French e-invoices through Qonto, an approved platform (plateforme
+  agréée) connected to Inkvoice Cloud, covering registration status and a
+  monthly send and receive quota.
 
   Factur-X output, SIREN handling and French validation rules are built into
   the self-hosted app. This plugin only provides the managed delivery path.
