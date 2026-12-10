@@ -1,14 +1,16 @@
 # yaml-language-server: $schema=../../schema/plugin.schema.json
 id: france
 name: France Managed Delivery
-tagline: Send French e-invoices through an approved platform, no platform contract needed.
+tagline: Delivery of French e-invoices through an approved platform (planned).
 description: |
-  Routes French e-invoices through Qonto, an approved platform (plateforme
-  agréée) connected to Inkvoice Cloud, covering registration status and a
-  monthly send and receive quota.
+  Planned: delivery of French e-invoices through an approved platform
+  (plateforme agréée) connected to Inkvoice Cloud. It is not available yet, and
+  enabling the plugin does not send anything over the French network.
 
-  Factur-X output, SIREN handling and French validation rules are built into
-  the self-hosted app. This plugin only provides the managed delivery path.
+  Factur-X output (EN 16931 profile), SIREN and SIRET fields on customers and
+  the franchise en base exemption are built into the self-hosted app today.
+  Until delivery is ready, you can download the Factur-X and upload it to the
+  approved platform you use.
 category: compliance
 status: available
 availability: cloud
@@ -19,4 +21,4 @@ versions:
   - version: "1.0.0"
     min_app: "0.2.0"
     released: "2026-06-08"
-    changelog: Managed PDP transport with registration status and monthly quota.
+    changelog: France settings page. Delivery through an approved platform is planned.
